@@ -1,0 +1,16 @@
+{
+  "account_a": "111111111111",
+  "account_b": "222222222222",
+  "principal_name": "source-role",
+  "principal_arn": "arn:aws:iam::111111111111:role/source-role",
+  "target_role_name": "target-role",
+  "target_role_arn": "arn:aws:iam::222222222222:role/target-role",
+  "trusted_principal_arn": "arn:aws:iam::111111111111:role/source-role",
+  "trust_action": "sts:AssumeRole",
+  "assume_resource": "arn:aws:iam::222222222222:role/target-role",
+  "bucket_name": "sensitive-data-b",
+  "bucket_arn": "arn:aws:s3:::sensitive-data-b",
+  "s3_resource": "arn:aws:s3:::sensitive-data-b/*",
+  "expected_path_count": 1,
+  "expected_status": "CONFIRMED"
+}

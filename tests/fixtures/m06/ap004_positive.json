@@ -1,0 +1,25 @@
+{
+  "account_id": "123456789012",
+  "region": "ap-southeast-1",
+  "instance_id": "i-public-imdsv1",
+  "instance_profile_name": "imdsv1-profile",
+  "role_name": "IMDSWorkloadRole",
+  "bucket_name": "sensitive-imds-target",
+  "network_reachable": true,
+  "metadata_options": {"HttpEndpoint": "enabled", "HttpTokens": "optional"},
+  "bucket_tags": {"Sensitive": "true", "AssetValue": "CRITICAL"},
+  "relationships": [
+    {"source": "instance", "target": "profile", "type": "USES_INSTANCE_PROFILE"},
+    {"source": "profile", "target": "role", "type": "HAS_ROLE"}
+  ],
+  "capability": {
+    "actions": ["s3:GetObject"],
+    "access": ["READ"],
+    "resource_patterns": ["arn:aws:s3:::sensitive-imds-target/*"],
+    "source_policy_ids": ["policy-imds-target-read"],
+    "confidence": "MEDIUM",
+    "assumptions": ["Effective permission is derived from collected identity policies."]
+  },
+  "expected_path_count": 1,
+  "expected_status": "POTENTIAL"
+}

@@ -1,0 +1,30 @@
+{
+  "cases": {
+    "role_not_attached_to_instance": {
+      "relationships": [
+        {"source": "profile", "target": "role", "type": "HAS_ROLE"}
+      ],
+      "expected_path_count": 0
+    },
+    "instance_profile_has_no_role": {
+      "relationships": [
+        {"source": "instance", "target": "profile", "type": "USES_INSTANCE_PROFILE"}
+      ],
+      "expected_path_count": 0
+    },
+    "direct_has_role_without_instance_profile_chain": {
+      "relationships": [
+        {"source": "instance", "target": "role", "type": "HAS_ROLE"}
+      ],
+      "expected_path_count": 0
+    },
+    "permission_targets_different_bucket": {
+      "capability_resource_patterns": ["arn:aws:s3:::other-bucket/*"],
+      "expected_path_count": 0
+    },
+    "target_bucket_not_sensitive": {
+      "bucket_tags": {},
+      "expected_path_count": 0
+    }
+  }
+}

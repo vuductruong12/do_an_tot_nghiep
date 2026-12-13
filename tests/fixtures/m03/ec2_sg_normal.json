@@ -1,0 +1,48 @@
+{
+  "scenario": "normal",
+  "services": {
+    "ec2": {
+      "operations": {
+        "describe_instances": {
+          "pages": [
+            {"Reservations": [{"Instances": [{
+              "InstanceId": "i-normal-1",
+              "State": {"Name": "running"},
+              "PrivateIpAddress": "10.0.1.10",
+              "VpcId": "vpc-1",
+              "SubnetId": "subnet-1",
+              "SecurityGroups": [{"GroupId": "sg-1"}],
+              "NetworkInterfaces": [{"NetworkInterfaceId": "eni-1"}],
+              "IamInstanceProfile": {"Arn": "arn:aws:iam::123456789012:instance-profile/web-profile"},
+              "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled"},
+              "Tags": [{"Key": "Name", "Value": "web-1"}]
+            }]}]},
+            {"Reservations": [{"Instances": [{
+              "InstanceId": "i-normal-2",
+              "State": {"Name": "stopped"},
+              "PrivateIpAddress": "10.0.1.11",
+              "VpcId": "vpc-1",
+              "SubnetId": "subnet-1",
+              "SecurityGroups": [{"GroupId": "sg-1"}],
+              "NetworkInterfaces": [{"NetworkInterfaceId": "eni-2"}],
+              "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled"},
+              "Tags": [{"Key": "Name", "Value": "web-2"}]
+            }]}]}
+          ]
+        },
+        "describe_network_interfaces": {"pages": [{"NetworkInterfaces": [
+          {"NetworkInterfaceId": "eni-1", "VpcId": "vpc-1", "SubnetId": "subnet-1", "PrivateIpAddress": "10.0.1.10", "Groups": [{"GroupId": "sg-1"}], "Attachment": {"InstanceId": "i-normal-1"}},
+          {"NetworkInterfaceId": "eni-2", "VpcId": "vpc-1", "SubnetId": "subnet-1", "PrivateIpAddress": "10.0.1.11", "Groups": [{"GroupId": "sg-1"}], "Attachment": {"InstanceId": "i-normal-2"}}
+        ]}]},
+        "describe_security_groups": {"pages": [{"SecurityGroups": [{
+          "GroupId": "sg-1", "GroupName": "internal", "Description": "Internal HTTPS", "VpcId": "vpc-1",
+          "IpPermissions": [{"IpProtocol": "tcp", "FromPort": 443, "ToPort": 443, "IpRanges": [{"CidrIp": "10.0.0.0/16"}], "Ipv6Ranges": []}],
+          "IpPermissionsEgress": [{"IpProtocol": "-1", "IpRanges": [{"CidrIp": "0.0.0.0/0"}], "Ipv6Ranges": [{"CidrIpv6": "::/0"}]}]
+        }]}]},
+        "describe_subnets": {"pages": [{"Subnets": [{"SubnetId": "subnet-1", "VpcId": "vpc-1", "CidrBlock": "10.0.1.0/24", "MapPublicIpOnLaunch": false}]}]},
+        "describe_route_tables": {"pages": [{"RouteTables": [{"RouteTableId": "rtb-1", "VpcId": "vpc-1", "Associations": [{"Main": true}], "Routes": [{"DestinationCidrBlock": "10.0.0.0/16", "GatewayId": "local", "State": "active"}]}]}]},
+        "describe_internet_gateways": {"pages": [{"InternetGateways": []}]}
+      }
+    }
+  }
+}

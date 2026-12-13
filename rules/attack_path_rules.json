@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "templates": [
+    {
+      "id": null,
+      "schema_version": "1.0",
+      "path_rule_id": "AP-001",
+      "version": "1.0.0",
+      "name": "Internet to EC2 service exposure",
+      "description": "Internet can reach an EC2 instance through an effective public network path.",
+      "severity": "HIGH",
+      "default_status": "CONFIRMED",
+      "transitions": [
+        {
+          "id": null,
+          "from_node_types": ["Internet"],
+          "edge_types": ["REACHABLE_FROM_INTERNET"],
+          "to_node_types": ["EC2Instance"],
+          "edge_classes": ["NETWORK"]
+        }
+      ],
+      "target": {"id": null, "node_types": ["EC2Instance"], "tags": {}, "properties": {}},
+      "required_assumptions": [],
+      "max_depth": 1,
+      "max_paths": 100
+    },
+    {
+      "id": null,
+      "schema_version": "1.0",
+      "path_rule_id": "AP-002",
+      "version": "1.0.0",
+      "name": "Public S3 exposure",
+      "description": "Internet has effective public read or write access to an S3 bucket.",
+      "severity": "HIGH",
+      "default_status": "CONFIRMED",
+      "transitions": [
+        {
+          "id": null,
+          "from_node_types": ["Internet"],
+          "edge_types": ["CAN_READ", "CAN_WRITE"],
+          "to_node_types": ["S3Bucket"],
+          "edge_classes": ["PERMISSION"]
+        }
+      ],
+      "target": {"id": null, "node_types": ["S3Bucket"], "tags": {}, "properties": {}},
+      "required_assumptions": [],
+      "max_depth": 1,
+      "max_paths": 100
+    },
+    {
+      "id": null,
+      "schema_version": "1.0",
+      "path_rule_id": "AP-003",
+      "version": "1.0.0",
+      "name": "Compromised EC2 to sensitive S3 through IAM Role",
+      "description": "A compromised EC2 workload can use its attached role to access a sensitive S3 bucket.",
+      "severity": "CRITICAL",
+      "default_status": "POTENTIAL",
+      "transitions": [
+        {
+          "id": null,
+          "from_node_types": ["EC2Instance"],
+          "edge_types": ["USES_INSTANCE_PROFILE"],
+          "to_node_types": ["IAMInstanceProfile"],
+          "edge_classes": ["STRUCTURAL"]
+        },
+        {
+          "id": null,
+          "from_node_types": ["IAMInstanceProfile"],
+          "edge_types": ["HAS_ROLE"],
+          "to_node_types": ["IAMRole"],
+          "edge_classes": ["STRUCTURAL"]
+        },
+        {
+          "id": null,
+          "from_node_types": ["IAMRole"],
+          "edge_types": ["CAN_ACCESS", "CAN_READ", "CAN_WRITE"],
+          "to_node_types": ["S3Bucket"],
+          "edge_classes": ["PERMISSION"]
+        }
+      ],
+      "target": {"id": null, "node_types": ["S3Bucket"], "tags": {"Sensitive": "true"}, "properties": {}},
+      "required_assumptions": ["workload_compromised"],
+      "max_depth": 3,
+      "max_paths": 100
+    },
+    {
+      "id": null,
+      "schema_version": "1.0",
+      "path_rule_id": "AP-004",
+      "version": "1.0.0",
+      "name": "Potential IMDS credential path",
+      "description": "An Internet-reachable workload may obtain role credentials through IMDSv1 and access S3.",
+      "severity": "CRITICAL",
+      "default_status": "POTENTIAL",
+      "transitions": [
+        {
+          "id": null,
+          "from_node_types": ["Internet"],
+          "edge_types": ["REACHABLE_FROM_INTERNET"],
+          "to_node_types": ["EC2Instance"],
+          "edge_classes": ["NETWORK"]
+        },
+        {
+          "id": null,
+          "from_node_types": ["EC2Instance"],
+          "edge_types": ["POTENTIAL_CREDENTIAL_ACCESS"],
+          "to_node_types": ["IAMRole"],
+          "edge_classes": ["CONDITION"]
+        },
+        {
+          "id": null,
+          "from_node_types": ["IAMRole"],
+          "edge_types": ["CAN_ACCESS", "CAN_READ", "CAN_WRITE"],
+          "to_node_types": ["S3Bucket"],
+          "edge_classes": ["PERMISSION"]
+        }
+      ],
+      "target": {"id": null, "node_types": ["S3Bucket"], "tags": {"Sensitive": "true"}, "properties": {}},
+      "required_assumptions": ["runtime exploitation such as SSRF or code execution is not proven"],
+      "max_depth": 3,
+      "max_paths": 100
+    },
+    {
+      "id": null,
+      "schema_version": "1.0",
+      "path_rule_id": "AP-005",
+      "version": "1.0.0",
+      "name": "Cross-account AssumeRole to sensitive S3",
+      "description": "A principal in one account can assume a role in another account that can access sensitive S3 data.",
+      "severity": "CRITICAL",
+      "default_status": "CONFIRMED",
+      "transitions": [
+        {
+          "id": null,
+          "from_node_types": ["IAMRole", "IAMUser"],
+          "edge_types": ["CAN_ASSUME_CROSS_ACCOUNT"],
+          "to_node_types": ["IAMRole"],
+          "edge_classes": ["PERMISSION"]
+        },
+        {
+          "id": null,
+          "from_node_types": ["IAMRole"],
+          "edge_types": ["CAN_ACCESS", "CAN_READ", "CAN_WRITE"],
+          "to_node_types": ["S3Bucket"],
+          "edge_classes": ["PERMISSION"]
+        }
+      ],
+      "target": {"id": null, "node_types": ["S3Bucket"], "tags": {"Sensitive": "true"}, "properties": {}},
+      "required_assumptions": [],
+      "max_depth": 2,
+      "max_paths": 100
+    }
+  ]
+}

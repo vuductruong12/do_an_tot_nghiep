@@ -1,0 +1,43 @@
+{
+  "cases": {
+    "open_security_group_not_attached": {
+      "nodes": [
+        {"key": "internet", "node_type": "Internet", "resource_id": "internet", "account_id": null, "region": "global"},
+        {"key": "security_group", "node_type": "SecurityGroup", "resource_id": "sg-unattached", "account_id": "123456789012", "region": "ap-southeast-1"},
+        {"key": "instance", "node_type": "EC2Instance", "resource_id": "i-isolated", "account_id": "123456789012", "region": "ap-southeast-1"}
+      ],
+      "edges": [
+        {"source": "internet", "target": "security_group", "edge_type": "ALLOWS_INGRESS", "edge_class": "NETWORK", "traversal_allowed": true}
+      ],
+      "expected_path_count": 0
+    },
+    "public_ip_without_igw_route": {
+      "nodes": [
+        {"key": "internet", "node_type": "Internet", "resource_id": "internet", "account_id": null, "region": "global"},
+        {"key": "instance", "node_type": "EC2Instance", "resource_id": "i-no-igw", "account_id": "123456789012", "region": "ap-southeast-1", "properties": {"public_ip_address": "203.0.113.11", "route_to_internet_gateway": false}}
+      ],
+      "edges": [],
+      "expected_path_count": 0
+    },
+    "reachability_edge_disabled": {
+      "nodes": [
+        {"key": "internet", "node_type": "Internet", "resource_id": "internet", "account_id": null, "region": "global"},
+        {"key": "instance", "node_type": "EC2Instance", "resource_id": "i-disabled-edge", "account_id": "123456789012", "region": "ap-southeast-1"}
+      ],
+      "edges": [
+        {"source": "internet", "target": "instance", "edge_type": "REACHABLE_FROM_INTERNET", "edge_class": "NETWORK", "traversal_allowed": false}
+      ],
+      "expected_path_count": 0
+    },
+    "annotation_only": {
+      "nodes": [
+        {"key": "internet", "node_type": "Internet", "resource_id": "internet", "account_id": null, "region": "global"},
+        {"key": "instance", "node_type": "EC2Instance", "resource_id": "i-annotation", "account_id": "123456789012", "region": "ap-southeast-1"}
+      ],
+      "edges": [
+        {"source": "internet", "target": "instance", "edge_type": "HAS_FINDING", "edge_class": "ANNOTATION", "traversal_allowed": false}
+      ],
+      "expected_path_count": 0
+    }
+  }
+}

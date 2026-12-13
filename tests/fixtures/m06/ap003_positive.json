@@ -1,0 +1,24 @@
+{
+  "account_id": "123456789012",
+  "region": "ap-southeast-1",
+  "instance_id": "i-workload",
+  "instance_profile_name": "workload-profile",
+  "role_name": "WorkloadRole",
+  "bucket_name": "sensitive-data",
+  "bucket_tags": {"Sensitive": "true", "AssetValue": "HIGH"},
+  "relationships": [
+    {"source": "instance", "target": "profile", "type": "USES_INSTANCE_PROFILE"},
+    {"source": "profile", "target": "role", "type": "HAS_ROLE"}
+  ],
+  "capability": {
+    "actions": ["s3:GetObject"],
+    "access": ["READ"],
+    "resource_patterns": ["arn:aws:s3:::sensitive-data/*"],
+    "source_policy_ids": ["policy-workload-read"],
+    "confidence": "MEDIUM",
+    "assumptions": ["Effective permission is derived from collected identity policies."]
+  },
+  "expected_path_count": 1,
+  "expected_status": "POTENTIAL",
+  "expected_assumption": "workload_compromised"
+}

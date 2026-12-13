@@ -1,0 +1,27 @@
+{
+  "scenario": "misconfigured",
+  "services": {
+    "iam": {
+      "operations": {
+        "list_users": {"pages": [{"Users": [{"UserName": "admin", "Arn": "arn:aws:iam::123456789012:user/admin", "Path": "/", "PermissionsBoundary": {"PermissionsBoundaryType": "Policy", "PermissionsBoundaryArn": "arn:aws:iam::123456789012:policy/Boundary"}}]}]},
+        "list_groups": {"pages": [{"Groups": []}]},
+        "list_roles": {"pages": [{"Roles": [{
+          "RoleName": "open-role", "Arn": "arn:aws:iam::123456789012:role/open-role", "Path": "/", "MaxSessionDuration": 43200,
+          "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": {"Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole"}}
+        }]}]},
+        "list_instance_profiles": {"pages": [{"InstanceProfiles": []}]},
+        "list_policies": {"pages": [{"Policies": [{"PolicyName": "Administrator", "Arn": "arn:aws:iam::123456789012:policy/Administrator", "Path": "/", "DefaultVersionId": "v3", "AttachmentCount": 1, "IsAttachable": true}]}]},
+        "get_policy_version": {"match_key": "PolicyArn", "responses": {
+          "arn:aws:iam::123456789012:policy/Administrator": {"PolicyVersion": {"Document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}}}
+        }},
+        "list_attached_user_policies": {"pages": [{"AttachedPolicies": [{"PolicyName": "Administrator", "PolicyArn": "arn:aws:iam::123456789012:policy/Administrator"}]}]},
+        "list_user_policies": {"pages": [{"PolicyNames": ["InlinePassRole"]}]},
+        "get_user_policy": {"response": {"PolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "iam:PassRole", "Resource": "*"}]}}},
+        "list_groups_for_user": {"pages": [{"Groups": []}]},
+        "list_attached_role_policies": {"pages": [{"AttachedPolicies": []}]},
+        "list_role_policies": {"pages": [{"PolicyNames": ["InlineAdmin"]}]},
+        "get_role_policy": {"response": {"PolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}}}
+      }
+    }
+  }
+}

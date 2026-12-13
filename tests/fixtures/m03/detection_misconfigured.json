@@ -1,0 +1,15 @@
+{
+  "scenario": "misconfigured",
+  "services": {
+    "cloudtrail": {"operations": {
+      "list_trails": {"pages": [{"Trails": [{"Name": "weak-trail", "TrailARN": "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/weak-trail", "HomeRegion": "ap-southeast-1"}]}]},
+      "describe_trails": {"response": {"trailList": [{"Name": "weak-trail", "TrailARN": "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/weak-trail", "HomeRegion": "ap-southeast-1", "IsMultiRegionTrail": false, "IncludeGlobalServiceEvents": false, "LogFileValidationEnabled": false, "S3BucketName": "weak-logs"}]}},
+      "get_trail_status": {"match_key": "Name", "responses": {"arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/weak-trail": {"IsLogging": false}}},
+      "get_event_selectors": {"match_key": "TrailName", "responses": {"arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/weak-trail": {"EventSelectors": [{"ReadWriteType": "ReadOnly", "IncludeManagementEvents": false}]}}}
+    }},
+    "guardduty": {"operations": {
+      "list_detectors": {"pages": [{"DetectorIds": ["detector-disabled"]}]},
+      "get_detector": {"match_key": "DetectorId", "responses": {"detector-disabled": {"Status": "DISABLED", "FindingPublishingFrequency": "SIX_HOURS", "DataSources": {}, "Features": [{"Name": "S3_DATA_EVENTS", "Status": "DISABLED"}]}}}
+    }}
+  }
+}

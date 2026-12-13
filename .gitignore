@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+
+# Scan result folders
+scan_results_*/
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.log
+
+
+# Local scan artifacts, reports, caches, and credentials
+output/
+output_*/
+project_reports/
+result/
+results/
+.playwright-cli/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.pfx

@@ -1,0 +1,30 @@
+{
+  "cases": {
+    "imdsv2_required": {
+      "metadata_options": {"HttpEndpoint": "enabled", "HttpTokens": "required"},
+      "expected_path_count": 0
+    },
+    "metadata_endpoint_disabled": {
+      "metadata_options": {"HttpEndpoint": "disabled", "HttpTokens": "optional"},
+      "expected_path_count": 0
+    },
+    "instance_not_reachable_from_internet": {
+      "network_reachable": false,
+      "expected_path_count": 0
+    },
+    "instance_profile_has_no_role": {
+      "relationships": [
+        {"source": "instance", "target": "profile", "type": "USES_INSTANCE_PROFILE"}
+      ],
+      "expected_path_count": 0
+    },
+    "permission_targets_different_bucket": {
+      "capability_resource_patterns": ["arn:aws:s3:::other-bucket/*"],
+      "expected_path_count": 0
+    },
+    "target_bucket_not_sensitive": {
+      "bucket_tags": {},
+      "expected_path_count": 0
+    }
+  }
+}

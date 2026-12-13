@@ -1,0 +1,45 @@
+{
+  "cases": {
+    "wrong_trust_principal": {
+      "trusted_principal_arn": "arn:aws:iam::111111111111:role/other-role",
+      "expected_path_count": 0
+    },
+    "missing_identity_permission": {
+      "include_assume_capability": false,
+      "expected_path_count": 0
+    },
+    "wrong_target_role": {
+      "assume_resource": "arn:aws:iam::222222222222:role/other-role",
+      "expected_path_count": 0
+    },
+    "wrong_bucket": {
+      "s3_resource": "arn:aws:s3:::other-bucket/*",
+      "expected_path_count": 0
+    },
+    "target_only": {
+      "include_source_graph": false,
+      "expected_path_count": 0
+    },
+    "non_assume_trust_action": {
+      "trust_action": "sts:TagSession",
+      "expected_path_count": 0
+    },
+    "wildcard_principal_not_exact_identity": {
+      "trusted_principal_arn": "*",
+      "expected_path_count": 0
+    },
+    "target_bucket_not_sensitive": {
+      "bucket_tags": {},
+      "expected_path_count": 0
+    },
+    "same_role_name_but_wrong_principal_arn": {
+      "principal_name": "shared-role",
+      "principal_arn": "arn:aws:iam::111111111111:role/shared-role",
+      "target_role_name": "shared-role",
+      "target_role_arn": "arn:aws:iam::222222222222:role/shared-role",
+      "trusted_principal_arn": "arn:aws:iam::111111111111:role/uncollected-role",
+      "assume_resource": "arn:aws:iam::222222222222:role/shared-role",
+      "expected_path_count": 0
+    }
+  }
+}

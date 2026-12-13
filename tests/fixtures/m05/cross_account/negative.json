@@ -1,0 +1,19 @@
+{
+  "cases": {
+    "wrong_trust_principal": {
+      "trusted_principal_arn": "arn:aws:iam::111111111111:role/other-role"
+    },
+    "missing_identity_permission": {
+      "include_assume_capability": false
+    },
+    "wrong_target_role": {
+      "assume_resource": "arn:aws:iam::222222222222:role/other-role"
+    },
+    "wrong_bucket": {
+      "s3_resource": "arn:aws:s3:::other-bucket/*"
+    },
+    "target_only": {
+      "include_source_graph": false
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "per_resource_access_denied",
+  "services": {
+    "iam": {
+      "operations": {
+        "list_users": {"pages": [{"Users": [{"UserName": "retained-user", "Arn": "arn:aws:iam::123456789012:user/retained-user", "Path": "/"}]}]},
+        "list_groups": {"pages": [{"Groups": []}]},
+        "list_roles": {"pages": [{"Roles": []}]},
+        "list_instance_profiles": {"pages": [{"InstanceProfiles": []}]},
+        "list_policies": {"pages": [{"Policies": []}]},
+        "list_attached_user_policies": {"pages": [{"AttachedPolicies": []}]},
+        "list_user_policies": {"pages": [{"PolicyNames": ["DeniedInlinePolicy"]}]},
+        "get_user_policy": {"error": {"code": "AccessDenied", "message": "not authorized to read inline policy"}},
+        "list_groups_for_user": {"pages": [{"Groups": []}]}
+      }
+    }
+  }
+}

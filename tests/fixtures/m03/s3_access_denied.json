@@ -1,0 +1,19 @@
+{
+  "scenario": "per_bucket_access_denied",
+  "services": {
+    "s3": {"operations": {
+      "list_buckets": {"pages": [{"Buckets": [{"Name": "readable-bucket"}, {"Name": "restricted-bucket"}]}]},
+      "get_bucket_location": {"match_key": "Bucket", "responses": {"readable-bucket": {"LocationConstraint": "ap-southeast-1"}, "restricted-bucket": {"LocationConstraint": "ap-southeast-1"}}},
+      "get_bucket_policy": {"match_key": "Bucket", "responses": {"readable-bucket": {"__error__": {"code": "NoSuchBucketPolicy", "message": "no policy"}}, "restricted-bucket": {"__error__": {"code": "AccessDenied", "message": "not authorized to read bucket policy"}}}},
+      "get_bucket_acl": {"match_key": "Bucket", "responses": {"readable-bucket": {"Owner": {"ID": "owner"}, "Grants": []}, "restricted-bucket": {"Owner": {"ID": "owner"}, "Grants": []}}},
+      "get_bucket_ownership_controls": {"match_key": "Bucket", "responses": {"readable-bucket": {"OwnershipControls": {"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]}}, "restricted-bucket": {"OwnershipControls": {"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]}}}},
+      "get_public_access_block": {"match_key": "Bucket", "responses": {"readable-bucket": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}, "restricted-bucket": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}}},
+      "get_bucket_versioning": {"match_key": "Bucket", "responses": {"readable-bucket": {"Status": "Enabled"}, "restricted-bucket": {"Status": "Enabled"}}},
+      "get_bucket_encryption": {"match_key": "Bucket", "responses": {"readable-bucket": {"ServerSideEncryptionConfiguration": {"Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]}}, "restricted-bucket": {"ServerSideEncryptionConfiguration": {"Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]}}}},
+      "get_bucket_tagging": {"match_key": "Bucket", "responses": {"readable-bucket": {"TagSet": []}, "restricted-bucket": {"TagSet": []}}}
+    }},
+    "s3control": {"operations": {
+      "get_public_access_block": {"response": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}}
+    }}
+  }
+}

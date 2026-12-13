@@ -1,0 +1,81 @@
+{
+  "cases": {
+    "public_policy_restricted_by_bpa": {
+      "bucket": "policy-restricted",
+      "policy": {
+        "Statement": {
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::policy-restricted/*"
+        }
+      },
+      "acl": {"Grants": []},
+      "account_bpa": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": true, "RestrictPublicBuckets": true},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_path_count": 0
+    },
+    "public_acl_ignored_by_bpa": {
+      "bucket": "acl-ignored",
+      "policy": null,
+      "acl": {
+        "Grants": [{
+          "Grantee": {"Type": "Group", "URI": "http://acs.amazonaws.com/groups/global/AllUsers"},
+          "Permission": "READ"
+        }]
+      },
+      "account_bpa": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": false, "RestrictPublicBuckets": false},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_path_count": 0
+    },
+    "public_acl_disabled_by_bucket_owner_enforced": {
+      "bucket": "acl-disabled-by-ownership",
+      "policy": null,
+      "acl": {
+        "Grants": [{
+          "Grantee": {"Type": "Group", "URI": "http://acs.amazonaws.com/groups/global/AllUsers"},
+          "Permission": "READ"
+        }]
+      },
+      "account_bpa": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": false, "RestrictPublicBuckets": false},
+      "bucket_bpa": null,
+      "ownership_controls": {"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]},
+      "expected_path_count": 0
+    },
+    "non_public_principal": {
+      "bucket": "private-principal",
+      "policy": {
+        "Statement": {
+          "Effect": "Allow",
+          "Principal": {"AWS": "arn:aws:iam::123456789012:role/Reader"},
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::private-principal/*"
+        }
+      },
+      "acl": {"Grants": []},
+      "account_bpa": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": false, "RestrictPublicBuckets": false},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_path_count": 0
+    },
+    "public_configuration_annotation_only": {
+      "bucket": "annotation-only-public-policy",
+      "policy": {
+        "Statement": {
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::annotation-only-public-policy/*"
+        }
+      },
+      "acl": {"Grants": []},
+      "account_bpa": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_annotation": "HAS_FINDING",
+      "expected_path_count": 0
+    }
+  }
+}

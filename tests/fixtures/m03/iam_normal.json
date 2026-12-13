@@ -1,0 +1,30 @@
+{
+  "scenario": "normal",
+  "services": {
+    "iam": {
+      "operations": {
+        "list_users": {"pages": [
+          {"Users": [{"UserName": "alice", "Arn": "arn:aws:iam::123456789012:user/alice", "Path": "/"}]},
+          {"Users": [{"UserName": "bob", "Arn": "arn:aws:iam::123456789012:user/bob", "Path": "/developers/"}]}
+        ]},
+        "list_groups": {"pages": [{"Groups": [{"GroupName": "developers", "Arn": "arn:aws:iam::123456789012:group/developers", "Path": "/"}]}]},
+        "list_roles": {"pages": [{"Roles": [{
+          "RoleName": "web-role", "Arn": "arn:aws:iam::123456789012:role/web-role", "Path": "/", "MaxSessionDuration": 3600,
+          "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": "ec2.amazonaws.com"}, "Action": "sts:AssumeRole"}]}
+        }]}]},
+        "list_instance_profiles": {"pages": [{"InstanceProfiles": [{"InstanceProfileName": "web-profile", "Arn": "arn:aws:iam::123456789012:instance-profile/web-profile", "Path": "/", "Roles": [{"RoleName": "web-role"}]}]}]},
+        "list_policies": {"pages": [{"Policies": [{"PolicyName": "ReadAppBucket", "Arn": "arn:aws:iam::123456789012:policy/ReadAppBucket", "Path": "/", "DefaultVersionId": "v1", "AttachmentCount": 3, "IsAttachable": true}]}]},
+        "get_policy_version": {"match_key": "PolicyArn", "responses": {
+          "arn:aws:iam::123456789012:policy/ReadAppBucket": {"PolicyVersion": {"Document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::app-bucket/*"}]}}}
+        }},
+        "list_attached_user_policies": {"pages": [{"AttachedPolicies": [{"PolicyName": "ReadAppBucket", "PolicyArn": "arn:aws:iam::123456789012:policy/ReadAppBucket"}]}]},
+        "list_user_policies": {"pages": [{"PolicyNames": []}]},
+        "list_groups_for_user": {"pages": [{"Groups": [{"GroupName": "developers"}]}]},
+        "list_attached_group_policies": {"pages": [{"AttachedPolicies": []}]},
+        "list_group_policies": {"pages": [{"PolicyNames": []}]},
+        "list_attached_role_policies": {"pages": [{"AttachedPolicies": [{"PolicyName": "ReadAppBucket", "PolicyArn": "arn:aws:iam::123456789012:policy/ReadAppBucket"}]}]},
+        "list_role_policies": {"pages": [{"PolicyNames": []}]}
+      }
+    }
+  }
+}

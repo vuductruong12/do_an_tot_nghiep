@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "name": "iam",
+      "enabled": true
+    },
+    {
+      "name": "s3",
+      "enabled": true
+    },
+    {
+      "name": "sg",
+      "enabled": true
+    },
+    {
+      "name": "cloudtrail",
+      "enabled": true
+    },
+    {
+      "name": "guardduty",
+      "enabled": true
+    }
+  ]
+}

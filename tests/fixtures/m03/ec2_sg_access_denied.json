@@ -1,0 +1,15 @@
+{
+  "scenario": "partial_access_denied",
+  "services": {
+    "ec2": {
+      "operations": {
+        "describe_instances": {"pages": [{"Reservations": [{"Instances": [{"InstanceId": "i-retained", "State": {"Name": "running"}, "VpcId": "vpc-3", "SubnetId": "subnet-3", "NetworkInterfaces": [], "SecurityGroups": [], "MetadataOptions": {"HttpTokens": "required"}}]}]}]},
+        "describe_network_interfaces": {"pages": [{"NetworkInterfaces": []}]},
+        "describe_security_groups": {"error": {"code": "AccessDenied", "message": "not authorized to describe security groups"}},
+        "describe_subnets": {"pages": [{"Subnets": [{"SubnetId": "subnet-3", "VpcId": "vpc-3", "CidrBlock": "10.0.3.0/24", "MapPublicIpOnLaunch": false}]}]},
+        "describe_route_tables": {"pages": [{"RouteTables": []}]},
+        "describe_internet_gateways": {"pages": [{"InternetGateways": []}]}
+      }
+    }
+  }
+}

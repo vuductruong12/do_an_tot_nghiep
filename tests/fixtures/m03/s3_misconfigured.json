@@ -1,0 +1,19 @@
+{
+  "scenario": "misconfigured",
+  "services": {
+    "s3": {"operations": {
+      "list_buckets": {"pages": [{"Buckets": [{"Name": "public-data"}]}]},
+      "get_bucket_location": {"match_key": "Bucket", "responses": {"public-data": {"LocationConstraint": "ap-southeast-1"}}},
+      "get_bucket_policy": {"match_key": "Bucket", "responses": {"public-data": {"Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::public-data/*\"}]}"}}},
+      "get_bucket_acl": {"match_key": "Bucket", "responses": {"public-data": {"Owner": {"ID": "owner"}, "Grants": [{"Grantee": {"Type": "Group", "URI": "http://acs.amazonaws.com/groups/global/AllUsers"}, "Permission": "READ"}]}}},
+      "get_bucket_ownership_controls": {"match_key": "Bucket", "responses": {"public-data": {"__error__": {"code": "NoSuchOwnershipControls", "message": "not configured"}}}},
+      "get_public_access_block": {"match_key": "Bucket", "responses": {"public-data": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": false, "RestrictPublicBuckets": false}}}},
+      "get_bucket_versioning": {"match_key": "Bucket", "responses": {"public-data": {}}},
+      "get_bucket_encryption": {"match_key": "Bucket", "responses": {"public-data": {"__error__": {"code": "ServerSideEncryptionConfigurationNotFoundError", "message": "not configured"}}}},
+      "get_bucket_tagging": {"match_key": "Bucket", "responses": {"public-data": {"__error__": {"code": "NoSuchTagSet", "message": "no tags"}}}}
+    }},
+    "s3control": {"operations": {
+      "get_public_access_block": {"response": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": false, "RestrictPublicBuckets": false}}}
+    }}
+  }
+}

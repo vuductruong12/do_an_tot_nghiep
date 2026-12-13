@@ -1,0 +1,19 @@
+{
+  "scenario": "normal",
+  "services": {
+    "s3": {"operations": {
+      "list_buckets": {"pages": [{"Buckets": [{"Name": "normal-us"}]}, {"Buckets": [{"Name": "normal-eu"}]}]},
+      "get_bucket_location": {"match_key": "Bucket", "responses": {"normal-us": {"LocationConstraint": null}, "normal-eu": {"LocationConstraint": "EU"}}},
+      "get_bucket_policy": {"match_key": "Bucket", "responses": {"normal-us": {"__error__": {"code": "NoSuchBucketPolicy", "message": "no policy"}}, "normal-eu": {"Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[]}"}}},
+      "get_bucket_acl": {"match_key": "Bucket", "responses": {"normal-us": {"Owner": {"ID": "owner"}, "Grants": []}, "normal-eu": {"Owner": {"ID": "owner"}, "Grants": []}}},
+      "get_bucket_ownership_controls": {"match_key": "Bucket", "responses": {"normal-us": {"OwnershipControls": {"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]}}, "normal-eu": {"OwnershipControls": {"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]}}}},
+      "get_public_access_block": {"match_key": "Bucket", "responses": {"normal-us": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}, "normal-eu": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}}},
+      "get_bucket_versioning": {"match_key": "Bucket", "responses": {"normal-us": {"Status": "Enabled", "MFADelete": "Disabled"}, "normal-eu": {"Status": "Enabled"}}},
+      "get_bucket_encryption": {"match_key": "Bucket", "responses": {"normal-us": {"ServerSideEncryptionConfiguration": {"Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]}}, "normal-eu": {"ServerSideEncryptionConfiguration": {"Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "aws:kms", "KMSMasterKeyID": "key-1"}}]}}}},
+      "get_bucket_tagging": {"match_key": "Bucket", "responses": {"normal-us": {"TagSet": [{"Key": "Environment", "Value": "lab"}]}, "normal-eu": {"TagSet": []}}}
+    }},
+    "s3control": {"operations": {
+      "get_public_access_block": {"response": {"PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}}
+    }}
+  }
+}

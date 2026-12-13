@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "effective_public_policy_read": {
+      "bucket": "public-policy-read",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": {
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::public-policy-read/*"
+        }
+      },
+      "acl": {"Grants": []},
+      "account_bpa": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": false, "RestrictPublicBuckets": false},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_edge_types": ["CAN_READ"],
+      "expected_path_count": 1
+    },
+    "effective_public_acl_write": {
+      "bucket": "public-acl-write",
+      "policy": null,
+      "acl": {
+        "Grants": [{
+          "Grantee": {"Type": "Group", "URI": "http://acs.amazonaws.com/groups/global/AllUsers"},
+          "Permission": "WRITE"
+        }]
+      },
+      "account_bpa": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": false, "RestrictPublicBuckets": false},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_edge_types": ["CAN_WRITE"],
+      "expected_path_count": 1
+    },
+    "existing_policy_with_block_public_policy_only": {
+      "bucket": "existing-public-policy",
+      "policy": {
+        "Statement": {
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::existing-public-policy/*"
+        }
+      },
+      "acl": {"Grants": []},
+      "account_bpa": {"BlockPublicAcls": false, "IgnorePublicAcls": false, "BlockPublicPolicy": true, "RestrictPublicBuckets": false},
+      "bucket_bpa": null,
+      "ownership_controls": null,
+      "expected_edge_types": ["CAN_READ"],
+      "expected_path_count": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scenario": "normal",
+  "services": {
+    "cloudtrail": {"operations": {
+      "list_trails": {"pages": [
+        {"Trails": [{"Name": "org-trail", "TrailARN": "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/org-trail", "HomeRegion": "ap-southeast-1"}]},
+        {"Trails": [{"Name": "regional-trail", "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/regional-trail", "HomeRegion": "us-east-1"}]}
+      ]},
+      "describe_trails": {"response": {"trailList": [
+        {"Name": "org-trail", "TrailARN": "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/org-trail", "HomeRegion": "ap-southeast-1", "IsMultiRegionTrail": true, "IncludeGlobalServiceEvents": true, "LogFileValidationEnabled": true, "S3BucketName": "audit-logs"},
+        {"Name": "regional-trail", "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/regional-trail", "HomeRegion": "us-east-1", "IsMultiRegionTrail": false, "IncludeGlobalServiceEvents": false, "LogFileValidationEnabled": true, "S3BucketName": "regional-logs"}
+      ]}},
+      "get_trail_status": {"match_key": "Name", "responses": {
+        "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/org-trail": {"IsLogging": true, "LatestDeliveryTime": "2026-09-05T10:00:00Z"},
+        "arn:aws:cloudtrail:us-east-1:123456789012:trail/regional-trail": {"IsLogging": true, "LatestDeliveryTime": "2026-09-05T10:00:00Z"}
+      }},
+      "get_event_selectors": {"match_key": "TrailName", "responses": {
+        "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/org-trail": {"EventSelectors": [{"ReadWriteType": "All", "IncludeManagementEvents": true}]},
+        "arn:aws:cloudtrail:us-east-1:123456789012:trail/regional-trail": {"AdvancedEventSelectors": [{"Name": "Management events", "FieldSelectors": [{"Field": "eventCategory", "Equals": ["Management"]}]}]}
+      }}
+    }},
+    "guardduty": {"operations": {
+      "list_detectors": {"pages": [{"DetectorIds": []}, {"DetectorIds": ["detector-normal"]}]},
+      "get_detector": {"match_key": "DetectorId", "responses": {
+        "detector-normal": {"Status": "ENABLED", "FindingPublishingFrequency": "SIX_HOURS", "ServiceRole": "service-role", "DataSources": {"S3Logs": {"Status": "ENABLED"}}, "Features": [{"Name": "S3_DATA_EVENTS", "Status": "ENABLED"}]}
+      }}
+    }}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scenario": "misconfigured",
+  "services": {
+    "ec2": {
+      "operations": {
+        "describe_instances": {"pages": [{"Reservations": [{"Instances": [{
+          "InstanceId": "i-public-1", "State": {"Name": "running"}, "PrivateIpAddress": "10.0.2.10", "PublicIpAddress": "203.0.113.10",
+          "VpcId": "vpc-2", "SubnetId": "subnet-2", "SecurityGroups": [{"GroupId": "sg-public"}],
+          "NetworkInterfaces": [{"NetworkInterfaceId": "eni-public"}],
+          "MetadataOptions": {"HttpTokens": "optional", "HttpEndpoint": "enabled"}
+        }]}]}]},
+        "describe_network_interfaces": {"pages": [{"NetworkInterfaces": [{
+          "NetworkInterfaceId": "eni-public", "VpcId": "vpc-2", "SubnetId": "subnet-2", "PrivateIpAddress": "10.0.2.10",
+          "Association": {"PublicIp": "203.0.113.10"}, "Groups": [{"GroupId": "sg-public"}], "Attachment": {"InstanceId": "i-public-1"}
+        }]}]},
+        "describe_security_groups": {"pages": [{"SecurityGroups": [{
+          "GroupId": "sg-public", "GroupName": "public-all", "Description": "Public ingress", "VpcId": "vpc-2",
+          "IpPermissions": [{"IpProtocol": "-1", "IpRanges": [{"CidrIp": "0.0.0.0/0"}], "Ipv6Ranges": [{"CidrIpv6": "::/0"}], "PrefixListIds": [], "UserIdGroupPairs": []}],
+          "IpPermissionsEgress": [{"IpProtocol": "-1", "IpRanges": [{"CidrIp": "0.0.0.0/0"}], "Ipv6Ranges": [{"CidrIpv6": "::/0"}]}]
+        }]}]},
+        "describe_subnets": {"pages": [{"Subnets": [{"SubnetId": "subnet-2", "VpcId": "vpc-2", "CidrBlock": "10.0.2.0/24", "Ipv6CidrBlockAssociationSet": [{"Ipv6CidrBlock": "2001:db8:2::/64"}], "MapPublicIpOnLaunch": true}]}]},
+        "describe_route_tables": {"pages": [{"RouteTables": [{"RouteTableId": "rtb-public", "VpcId": "vpc-2", "Associations": [{"SubnetId": "subnet-2", "Main": false}], "Routes": [{"DestinationCidrBlock": "0.0.0.0/0", "GatewayId": "igw-2", "State": "active"}]}]}]},
+        "describe_internet_gateways": {"pages": [{"InternetGateways": [{"InternetGatewayId": "igw-2", "Attachments": [{"VpcId": "vpc-2", "State": "available"}]}]}]}
+      }
+    }
+  }
+}

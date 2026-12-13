@@ -1,0 +1,15 @@
+{
+  "scenario": "per_resource_access_denied",
+  "services": {
+    "cloudtrail": {"operations": {
+      "list_trails": {"pages": [{"Trails": [{"Name": "retained-trail", "TrailARN": "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/retained-trail", "HomeRegion": "ap-southeast-1"}]}]},
+      "describe_trails": {"response": {"trailList": [{"Name": "retained-trail", "TrailARN": "arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/retained-trail", "HomeRegion": "ap-southeast-1", "IsMultiRegionTrail": true, "IncludeGlobalServiceEvents": true, "LogFileValidationEnabled": true}]}},
+      "get_trail_status": {"match_key": "Name", "responses": {"arn:aws:cloudtrail:ap-southeast-1:123456789012:trail/retained-trail": {"IsLogging": true}}},
+      "get_event_selectors": {"error": {"code": "AccessDenied", "message": "not authorized to read event selectors"}}
+    }},
+    "guardduty": {"operations": {
+      "list_detectors": {"pages": [{"DetectorIds": ["detector-retained"]}]},
+      "get_detector": {"error": {"code": "AccessDenied", "message": "not authorized to get detector"}}
+    }}
+  }
+}
